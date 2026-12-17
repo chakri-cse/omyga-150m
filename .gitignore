@@ -1,0 +1,19 @@
+# Data and training outputs
+llm_data/
+runs/
+
+# Hugging Face exports (weights are hosted on the Hub)
+hf_export*/
+
+# Archives
+workspace.zip
+
+# Python
+__pycache__/
+
+# Model weights / checkpoints
+*.pt
+*.safetensors
+
+# Local notes
+Omyga-150M_Complete_Summary.md
