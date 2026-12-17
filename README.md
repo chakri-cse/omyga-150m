@@ -140,6 +140,51 @@ SciQ, PIQA and ARC-Easy are clearly above chance. HellaSwag, ARC-Challenge, Wino
 
 Generated at run time and not tracked in git: `llm_data/` (token shards, ~5.6 GB), `runs/` (checkpoints and metrics), `hf_export*/` (exported models).
 
+## Code walkthrough
+
+New to the code? Read the files in this order. It follows the path the data takes: from raw text, to token shards, through the model and training, to evaluation, generation and export.
+
+```mermaid
+flowchart TD
+    A["configs/"] --> B["src/tokenizer.py"]
+
+    subgraph DATA["src/data/"]
+        C1["prepare.py"] --> C2["mixing.py"]
+        C2 --> C3["sharding.py"]
+        C3 --> C5["local_dataset.py"]
+        C2 -.-> C4["packing.py<br/>(smoke test only)"]
+    end
+
+    subgraph MODEL["src/model/"]
+        D1["rope.py"] --> D2["layers.py"]
+        D2 --> D3["attention.py"]
+        D3 --> D4["model.py"]
+    end
+
+    B --> C1
+    C5 --> D1
+    D4 --> E["src/training/trainer.py"]
+    E --> F["src/evaluation/"]
+    F --> G["src/inference/generate.py"]
+    G --> H["src/export/huggingface.py"]
+```
+
+1. **`configs/`**: Frozen dataclasses that hold every setting: the model shape (`model_config.py`), the optimizer and schedule (`train_config.py`) and the datasets with their token budgets (`data_config.py`).
+2. **`src/tokenizer.py`**: Loads the GPT-2 tokenizer and turns each document into token IDs with one EOS token added at the end.
+3. **`src/data/prepare.py`**: The data entry point (`prepare_dataset`). It streams each dataset from Hugging Face, splits documents into train or validation by hash, and writes the token shards into `llm_data/`.
+4. **`src/data/mixing.py`**: Defines the `TokenChunk` that flows through the pipeline and the "least-complete source" rule that keeps each dataset at its share of the mix. (`prepare.py` uses the resumable version of this mixer in `resumable.py`.)
+5. **`src/data/sharding.py`**: Writes the mixed token stream to disk as fixed-size `uint16` `.bin` shards, saving a checkpoint after each shard so a stopped run can resume.
+   - **`src/data/packing.py`** (side branch): Cuts a token stream into 4,097-token windows. Only the pipeline smoke test in `validation.py` uses it; real training reads its windows through `local_dataset.py`.
+6. **`src/data/local_dataset.py`**: Memory-maps the shards, reads non-overlapping 4,097-token windows from them, and shuffles the window order with a fixed seed to build the train and validation loaders.
+7. **`src/model/rope.py`**: Rotary position embeddings, which tell attention where each token sits in the sequence by rotating the query and key vectors.
+8. **`src/model/layers.py`**: The two building blocks: `RMSNorm` (normalization) and `SwiGLU` (the gated feed-forward network).
+9. **`src/model/attention.py`**: Causal self-attention with QK-norm and RoPE, so each token can only look at tokens before it; it uses `RMSNorm` from `layers.py` and `RotaryEmbedding` from `rope.py`.
+10. **`src/model/model.py`**: Stacks 22 Transformer blocks between a token embedding and a tied output head, and computes the cross-entropy loss when labels are given.
+11. **`src/training/trainer.py`**: The training loop (`run_pretraining`). It runs BF16 forward and backward passes with gradient accumulation and clipping, steps the optimizer and LR schedule, runs validation at set intervals, and saves `latest.pt` and `metrics.jsonl` to `runs/`.
+12. **`src/evaluation/`**: Measures the trained model: validation perplexity, multiple-choice benchmarks scored by answer log-likelihood, greedy arithmetic, and training loss curves.
+13. **`src/inference/generate.py`**: Generates text from a prompt one token at a time, using temperature, top-k and top-p sampling (or greedy decoding).
+14. **`src/export/huggingface.py`**: Converts the training checkpoint into a Transformers model folder (safetensors weights, config, tokenizer and model code) and can upload it to the Hugging Face Hub.
+
 ## How to run
 
 ### Use the trained model
