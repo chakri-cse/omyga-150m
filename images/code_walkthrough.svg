@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2400" viewBox="0 0 1600 2400" role="img" aria-labelledby="svgtitle">
+<title id="svgtitle">Omyga-150M: Code Walkthrough</title>
+<rect width="1600" height="2400" fill="#FFFFFF"/>
+<text x="800" y="104" font-family="Inter, DejaVu Sans, sans-serif" font-size="65" font-weight="700" fill="#152338" text-anchor="middle">Omyga-150M: Code Walkthrough</text>
+<text x="800" y="162" font-family="Inter, DejaVu Sans, sans-serif" font-size="35" font-weight="500" fill="#4F5D6D" text-anchor="middle">Read the files in this order</text>
+<rect x="56" y="207" width="1488" height="266" rx="26" fill="#EEF1F5"/>
+<text x="90" y="272" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#364453" text-anchor="start">1</text>
+<text x="157" y="269" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Setup</text>
+<g transform="translate(1466 226) scale(0.88)">
+<path d="M20 4h8l1.4 5.5 4.4 2.5 5.4-1.5 4 7-4 4v5l4 4-4 7-5.4-1.5-4.4 2.5L28 44h-8l-1.4-5.5-4.4-2.5-5.4 1.5-4-7 4-4v-5l-4-4 4-7 5.4 1.5 4.4-2.5z" fill="none" stroke="#364453" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 16a8 8 0 1 0 0 16 8 8 0 1 0 0-16z" fill="none" stroke="#364453" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="295" width="699.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="438.5" y="351" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">configs/</text>
+<text x="438.5" y="404" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">All settings</text>
+<rect x="812.0" y="295" width="699.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="1161.5" y="351" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">src/tokenizer.py</text>
+<text x="1161.5" y="404" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Text to token IDs</text>
+<path d="M800 480 V502 M792 494 L800 502 L808 494" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="509" width="1488" height="266" rx="26" fill="#E6F1FC"/>
+<text x="90" y="574" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#265B91" text-anchor="start">2</text>
+<text x="157" y="571" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Data: src/data/</text>
+<g transform="translate(1466 528) scale(0.88)">
+<path d="M6 11a18 7 0 1 0 36 0 18 7 0 1 0-36 0z" fill="none" stroke="#265B91" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 11v25c0 4 8 7 18 7s18-3 18-7V11" fill="none" stroke="#265B91" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 23c0 4 8 7 18 7s18-3 18-7" fill="none" stroke="#265B91" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="597" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="248.0" y="653" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">prepare.py</text>
+<text x="248.0" y="706" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Starts the data build</text>
+<path d="M421.0 671.5 H443.0 M436.0 664.5 L443.0 671.5 L436.0 678.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="457.0" y="597" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="616.0" y="653" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">mixing.py</text>
+<text x="616.0" y="706" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Mixes 5 datasets</text>
+<path d="M789.0 671.5 H811.0 M804.0 664.5 L811.0 671.5 L804.0 678.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="825.0" y="597" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="984.0" y="653" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">sharding.py</text>
+<text x="984.0" y="706" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Saves token files</text>
+<path d="M1157.0 671.5 H1179.0 M1172.0 664.5 L1179.0 671.5 L1172.0 678.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1193.0" y="597" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="1352.0" y="653" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">local_dataset.py</text>
+<text x="1352.0" y="693" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Loads 4,097-token</text>
+<text x="1352.0" y="722" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">windows</text>
+<path d="M800 782 V804 M792 796 L800 804 L808 796" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="811" width="1488" height="266" rx="26" fill="#F0E9FA"/>
+<text x="90" y="876" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#62438E" text-anchor="start">3</text>
+<text x="157" y="873" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Model: src/model/</text>
+<g transform="translate(1466 830) scale(0.88)">
+<path d="M24 5 45 16 24 27 3 16 24 5z" fill="none" stroke="#62438E" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 25l21 11 21-11" fill="none" stroke="#62438E" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 34l21 11 21-11" fill="none" stroke="#62438E" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="899" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="248.0" y="955" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">rope.py</text>
+<text x="248.0" y="1008" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Token positions</text>
+<path d="M421.0 973.5 H443.0 M436.0 966.5 L443.0 973.5 L436.0 980.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="457.0" y="899" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="616.0" y="955" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">layers.py</text>
+<text x="616.0" y="1008" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">RMSNorm and SwiGLU</text>
+<path d="M789.0 973.5 H811.0 M804.0 966.5 L811.0 973.5 L804.0 980.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="825.0" y="899" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="984.0" y="955" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">attention.py</text>
+<text x="984.0" y="995" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Looks at earlier</text>
+<text x="984.0" y="1024" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">tokens</text>
+<path d="M1157.0 973.5 H1179.0 M1172.0 966.5 L1179.0 973.5 L1172.0 980.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1193.0" y="899" width="318.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="1352.0" y="955" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="28" font-weight="700" fill="#172536" text-anchor="middle">model.py</text>
+<text x="1352.0" y="1008" font-family="Inter, DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#4A5869" text-anchor="middle">Stacks 22 blocks</text>
+<path d="M800 1084 V1106 M792 1098 L800 1106 L808 1098" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="1113" width="1488" height="266" rx="26" fill="#FFF0DF"/>
+<text x="90" y="1178" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#91511E" text-anchor="start">4</text>
+<text x="157" y="1175" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Training: src/training/</text>
+<g transform="translate(1466 1132) scale(0.88)">
+<path d="M6 5v37h36" fill="none" stroke="#91511E" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 11c8 1 8 9 15 15s10 8 17 9" fill="none" stroke="#91511E" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="1201" width="1422.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="800.0" y="1257" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">trainer.py</text>
+<text x="800.0" y="1310" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">5,722 steps, about 3B tokens</text>
+<path d="M800 1386 V1408 M792 1400 L800 1408 L808 1400" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="1415" width="1488" height="266" rx="26" fill="#E5F4E9"/>
+<text x="90" y="1480" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#296944" text-anchor="start">5</text>
+<text x="157" y="1477" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Evaluation: src/evaluation/</text>
+<g transform="translate(1466 1434) scale(0.88)">
+<path d="M17 9h25 M17 24h25 M17 39h25" fill="none" stroke="#296944" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 9l4 4 7-8 M3 24l4 4 7-8 M3 39l4 4 7-8" fill="none" stroke="#296944" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="1503" width="686.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="432.0" y="1559" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">perplexity.py</text>
+<text x="432.0" y="1612" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Validation loss</text>
+<path d="M789.0 1577.5 H811.0 M804.0 1570.5 L811.0 1577.5 L804.0 1584.5" fill="none" stroke="#4A5563" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="825.0" y="1503" width="686.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="1168.0" y="1559" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">benchmarks.py</text>
+<text x="1168.0" y="1612" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Multiple-choice tests</text>
+<path d="M800 1688 V1710 M792 1702 L800 1710 L808 1702" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="1717" width="1488" height="266" rx="26" fill="#E1F4F2"/>
+<text x="90" y="1782" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#256E71" text-anchor="start">6</text>
+<text x="157" y="1779" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#1D2A39" text-anchor="start">Inference: src/inference/</text>
+<g transform="translate(1466 1736) scale(0.88)">
+<path d="M35 30H16L6 38v-9a5 5 0 0 1-3-5V10a5 5 0 0 1 5-5h32a5 5 0 0 1 5 5v14a5 5 0 0 1-3 5" fill="none" stroke="#256E71" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 18l17 9-8 3-3 9z" fill="none" stroke="#256E71" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 13h13" fill="none" stroke="#256E71" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="1805" width="699.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="438.5" y="1861" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">loader.py</text>
+<text x="438.5" y="1914" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Loads the checkpoint</text>
+<rect x="812.0" y="1805" width="699.0" height="149" rx="17" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.4"/>
+<text x="1161.5" y="1861" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">generate.py</text>
+<text x="1161.5" y="1914" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Writes text token by token</text>
+<path d="M800 1990 V2012 M792 2004 L800 2012 L808 2004" fill="none" stroke="#4A5563" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="2019" width="1488" height="266" rx="26" fill="#182B45"/>
+<text x="90" y="2084" font-family="Inter, DejaVu Sans, sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" text-anchor="start">7</text>
+<text x="157" y="2081" font-family="Inter, DejaVu Sans, sans-serif" font-size="39" font-weight="700" fill="#FFFFFF" text-anchor="start">Export: src/export/</text>
+<g transform="translate(1466 2038) scale(0.88)">
+<path d="M24 32V5 M13 16 24 5l11 11" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 28v12a3 3 0 0 0 3 3h30a3 3 0 0 0 3-3V28" fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="89.0" y="2107" width="1422.0" height="149" rx="17" fill="#FFFFFF"/>
+<text x="800.0" y="2163" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="33" font-weight="700" fill="#172536" text-anchor="middle">huggingface.py</text>
+<text x="800.0" y="2216" font-family="Inter, DejaVu Sans, sans-serif" font-size="29" font-weight="400" fill="#4A5869" text-anchor="middle">Publishes the model</text>
+<text x="800" y="2353" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="500" fill="#4F5D6D" text-anchor="middle">149M parameters | 4,096 context | trained from scratch on one GPU</text>
+</svg>
